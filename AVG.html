@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二次元浓度测试 - 你是现充还是死宅？</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #ff6b9d;
+            --secondary: #6a5af9;
+            --accent: #4ecdc4;
+            --dark: #2d3047;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(106, 90, 249, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .question-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(255, 107, 157, 0.3);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            padding: 15px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .option.selected {
+            background: rgba(106, 90, 249, 0.2);
+            border-color: var(--secondary);
+            box-shadow: 0 0 15px rgba(106, 90, 249, 0.3);
+        }
+        
+        .option-icon {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            color: var(--accent);
+            width: 24px;
+            text-align: center;
+        }
+        
+        .progress-container {
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(106, 90, 249, 0.5);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(106, 90, 249, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(106, 90, 249, 0.5);
+        }
+        
+        .btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .result-container {
+            text-align: center;
+            display: none;
+        }
+        
+        .concentration-level {
+            font-size: 2.5rem;
+            margin: 20px 0;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+        }
+        
+        .level-low {
+            color: #4ecdc4;
+        }
+        
+        .level-medium {
+            color: #ffd166;
+        }
+        
+        .level-high {
+            color: #ff6b9d;
+        }
+        
+        .score-display {
+            font-size: 5rem;
+            font-weight: 800;
+            margin: 20px 0;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(106, 90, 249, 0.3);
+        }
+        
+        .result-description {
+            text-align: left;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .restart-btn {
+            margin-top: 30px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .emoji {
+            font-size: 1.5rem;
+            margin: 0 5px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .question {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>二次元浓度测试</h1>
+            <p class="subtitle">测测你是现充还是死宅？</p>
+            <p>共60题 | 预计耗时15分钟</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-text">
+                <span>测试进度</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+        
+        <div id="test-container">
+            <div class="card" id="question-card">
+                <div class="question">
+                    <div class="question-number" id="question-number">1</div>
+                    <div id="question-text">问题加载中...</div>
+                </div>
+                <div class="options" id="options-container">
+                    <!-- 选项将通过JS动态生成 -->
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="btn" id="next-btn" disabled>
+                    <i class="fas fa-arrow-right"></i>下一题
+                </button>
+            </div>
+        </div>
+        
+        <div class="result-container" id="result-container">
+            <div class="card">
+                <h2>你的二次元浓度测试结果</h2>
+                <div class="score-display" id="score-display">0</div>
+                <div class="concentration-level" id="concentration-level">浓度等级</div>
+                <div class="result-description" id="result-description">
+                    结果描述加载中...
+                </div>
+                <button class="btn restart-btn" id="restart-btn">
+                    <i class="fas fa-redo"></i>重新测试
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>本测试仅供娱乐参考 | 二次元浓度测试 © 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // 二次元知识和梗相关问题
+        const animeQuestions = [
+            {
+                text: "你知道'吃谷'是什么意思吗？",
+                options: [
+                    { text: "购买动漫周边商品", score: 3 },
+                    { text: "吃米饭", score: 0 },
+                    { text: "一种游戏术语", score: 1 },
+                    { text: "完全不知道", score: 0 }
+                ]
+            },
+            {
+                text: "'Ciallo'是什么梗？",
+                options: [
+                    { text: "二次元打招呼用语", score: 3 },
+                    { text: "意大利语问候", score: 0 },
+                    { text: "某个动漫角色口头禅", score: 1 },
+                    { text: "没听说过", score: 0 }
+                ]
+            },
+            {
+                text: "'前方高能'通常出现在什么情境？",
+                options: [
+                    { text: "视频中即将出现精彩/震撼内容", score: 3 },
+                    { text: "交通警示语", score: 0 },
+                    { text: "游戏中的危险提示", score: 1 },
+                    { text: "不知道", score: 0 }
+                ]
+            },
+            {
+                text: "'FFF团'出自哪部作品？",
+                options: [
+                    { text: "《笨蛋测验召唤兽》", score: 3 },
+                    { text: "《魔法禁书目录》", score: 1 },
+                    { text: "《凉宫春日的忧郁》", score: 1 },
+                    { text: "没听说过", score: 0 }
+                ]
+            },
+            {
+                text: "'jojo立'指的是什么？",
+                options: [
+                    { text: "《JoJo的奇妙冒险》中的独特姿势", score: 3 },
+                    { text: "一种健身动作", score: 0 },
+                    { text: "日本某种传统礼仪", score: 0 },
+                    { text: "不清楚", score: 0 }
+                ]
+            },
+            {
+                text: "'痛车'是什么意思？",
+                options: [
+                    { text: "贴满动漫角色的车辆", score: 3 },
+                    { text: "发生事故的车辆", score: 0 },
+                    { text: "一种赛车类型", score: 0 },
+                    { text: "不知道", score: 0 }
+                ]
+            },
+            {
+                text: "'白学'指的是什么？",
+                options: [
+                    { text: "《白色相簿2》引发的讨论", score: 3 },
+                    { text: "学习白色相关知识", score: 0 },
+                    { text: "一种学术流派", score: 0 },
+                    { text: "没听说过", score: 0 }
+                ]
+            },
+            {
+                text: "'届不到'是什么意思？",
+                options: [
+                    { text: "无法传达的感情", score: 3 },
+                    { text: "快递送不到", score: 0 },
+                    { text: "时间来不及", score: 0 },
+                    { text: "不知道", score: 0 }
+                ]
+            },
+            {
+                text: "'橘里橘气'形容什么？",
+                options: [
+                    { text: "百合向关系或氛围", score: 3 },
+                    { text: "橘子的颜色", score: 0 },
+                    { text: "形容生气", score: 0 },
+                    { text: "不清楚", score: 0 }
+                ]
+            },
+            {
+                text: "'空耳'是什么意思？",
+                options: [
+                    { text: "听错歌词产生的误解", score: 3 },
+                    { text: "一种听力疾病", score: 0 },
+                    { text: "无线耳机", score: 0 },
+                    { text: "不知道", score: 0 }
+                ]
+            },
+            {
+                text: "'迫害'在二次元中常指？",
+                options: [
+                    { text: "对角色进行恶搞或调侃", score: 3 },
+                    { text: "真正的欺凌行为", score: 0 },
+                    { text: "法律术语", score: 0 },
+                    { text: "不清楚", score: 0 }
+                ]
+            },
+            {
+                text: "'我很好奇！'是哪位角色的名言？",
+                options: [
+                    { text: "千反田爱瑠", score: 3 },
+                    { text: "凉宫春日", score: 1 },
+                    { text: "御坂美琴", score: 1 },
+                    { text: "不知道", score: 0 }
+                ]
+            },
+            {
+                text: "'阿伟死了'是什么梗？",
+                options: [
+                    { text: "表达对角色/事物的喜爱", score: 3 },
+                    { text: "某个刑事案件", score: 0 },
+                    { text: "电影台词", score: 0 },
+                    { text: "没听说过", score: 0 }
+                ]
+            },
+            {
+                text: "'补番'是什么意思？",
+                options: [
+                    { text: "补看之前没看的动画", score: 3 },
+                    { text: "补充能量", score: 0 },
+                    { text: "修补物品", score: 0 },
+                    { text: "不知道", score: 0 }
+                ]
+            },
+            {
+                text: "'圣地巡礼'指什么？",
+                options: [
+                    { text: "参观动漫取景地", score: 3 },
+                    { text: "宗教活动", score: 0 },
+                    { text: "旅游景点", score: 0 },
+                    { text: "不清楚", score: 0 }
+                ]
+            },
+            {
+                text: "'傲娇'是什么意思？",
+                options: [
+                    { text: "外表高傲内心害羞的角色属性", score: 3 },
+                    { text: "骄傲娇气", score: 1 },
+                    { text: "一种性格缺陷", score: 0 },
+                    { text: "不知道", score: 0 }
+                ]
+            },
+            {
+                text: "'欧派'在二次元中指什么？",
+                options: [
+                    { text: "胸部", score: 3 },
+                    { text: "欧洲派别", score: 0 },
+                    { text: "一种面包", score: 0 },
+                    { text: "不清楚", score: 0 }
+                ]
+            },
+            {
+                text: "'NTR'是什么意思？",
+                options: [
+                    { text: "被他人横刀夺爱", score: 3 },
+                    { text: "网络传输速率", score: 0 },
+                    { text: "某种游戏类型", score: 1 },
+                    { text: "不知道", score: 0 }
+                ]
+            },
+            {
+                text: "'生肉'和'熟肉'分别指什么？",
+                options: [
+                    { text: "未汉化和已汉化的资源", score: 3 },
+                    { text: "食物的不同状态", score: 0 },
+                    { text: "游戏术语", score: 1 },
+                    { text: "不清楚", score: 0 }
+                ]
+            },
+            {
+                text: "'马猴烧酒'是什么？",
+                options: [
+                    { text: "魔法少女的谐音", score: 3 },
+                    { text: "猴子酿酒", score: 0 },
+                    { text: "某种动物", score: 0 },
+                    { text: "不知道", score: 0 }
+                ]
+            }
+        ];
+
+        // 宅程度和人际相关问题
+        const lifestyleQuestions = [
+            {
+                text: "你每月在动漫/游戏上的花费大约是多少？",
+                options: [
+                    { text: "1000元以上", score: 3 },
+                    { text: "300-1000元", score: 2 },
+                    { text: "100-300元", score: 1 },
+                    { text: "几乎不花钱", score: 0 }
+                ]
+            },
+            {
+                text: "你每周花在动漫/游戏上的时间？",
+                options: [
+                    { text: "20小时以上", score: 3 },
+                    { text: "10-20小时", score: 2 },
+                    { text: "5-10小时", score: 1 },
+                    { text: "5小时以下", score: 0 }
+                ]
+            },
+            {
+                text: "你的社交圈中二次元爱好者占比？",
+                options: [
+                    { text: "大部分都是", score: 3 },
+                    { text: "约一半", score: 2 },
+                    { text: "少数几个", score: 1 },
+                    { text: "几乎没有", score: 0 }
+                ]
+            },
+            {
+                text: "你参加过哪些二次元相关活动？",
+                options: [
+                    { text: "漫展、同人展等", score: 3 },
+                    { text: "线上活动或社群", score: 2 },
+                    { text: "只看过相关视频", score: 1 },
+                    { text: "从未参与", score: 0 }
+                ]
+            },
+            {
+                text: "你的房间里有动漫周边吗？",
+                options: [
+                    { text: "很多，随处可见", score: 3 },
+                    { text: "有一些展示", score: 2 },
+                    { text: "只有一两件", score: 1 },
+                    { text: "完全没有", score: 0 }
+                ]
+            },
+            {
+                text: "你会因为喜欢的角色而去购买相关商品吗？",
+                options: [
+                    { text: "经常这样", score: 3 },
+                    { text: "偶尔会", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你会在社交平台分享二次元相关内容吗？",
+                options: [
+                    { text: "经常分享", score: 3 },
+                    { text: "偶尔分享", score: 2 },
+                    { text: "只看不分享", score: 1 },
+                    { text: "不关注这类内容", score: 0 }
+                ]
+            },
+            {
+                text: "你能接受与二次元角色'结婚'的想法吗？",
+                options: [
+                    { text: "完全可以理解", score: 3 },
+                    { text: "有点理解但不接受", score: 1 },
+                    { text: "完全不能理解", score: 0 },
+                    { text: "没考虑过这个问题", score: 0 }
+                ]
+            },
+            {
+                text: "你会因为追番而推掉现实中的邀约吗？",
+                options: [
+                    { text: "经常这样", score: 3 },
+                    { text: "偶尔会", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你能说出多少位声优的名字？",
+                options: [
+                    { text: "10位以上", score: 3 },
+                    { text: "5-10位", score: 2 },
+                    { text: "1-5位", score: 1 },
+                    { text: "一位都不知道", score: 0 }
+                ]
+            },
+            {
+                text: "你会在现实生活中使用动漫梗吗？",
+                options: [
+                    { text: "经常使用", score: 3 },
+                    { text: "偶尔使用", score: 2 },
+                    { text: "很少使用", score: 1 },
+                    { text: "从不使用", score: 0 }
+                ]
+            },
+            {
+                text: "你如何看待'现充'（现实生活充实的人）？",
+                options: [
+                    { text: "与我无关", score: 3 },
+                    { text: "有点羡慕但不想成为", score: 2 },
+                    { text: "希望自己也能这样", score: 1 },
+                    { text: "我就是现充", score: 0 }
+                ]
+            },
+            {
+                text: "你更喜欢哪种娱乐方式？",
+                options: [
+                    { text: "宅在家看动漫/玩游戏", score: 3 },
+                    { text: "与朋友外出聚会", score: 0 },
+                    { text: "两者都喜欢", score: 1 },
+                    { text: "其他方式", score: 0 }
+                ]
+            },
+            {
+                text: "你了解多少部动漫作品？",
+                options: [
+                    { text: "50部以上", score: 3 },
+                    { text: "20-50部", score: 2 },
+                    { text: "5-20部", score: 1 },
+                    { text: "5部以下", score: 0 }
+                ]
+            },
+            {
+                text: "你会学习动漫中的日语台词吗？",
+                options: [
+                    { text: "经常学习并使用", score: 3 },
+                    { text: "偶尔会学几句", score: 2 },
+                    { text: "只记得一些简单词汇", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你是否有特别喜欢的动漫角色？",
+                options: [
+                    { text: "有多个本命角色", score: 3 },
+                    { text: "有一两个特别喜欢的", score: 2 },
+                    { text: "有比较喜欢的", score: 1 },
+                    { text: "没有特别喜欢的", score: 0 }
+                ]
+            },
+            {
+                text: "你会因为动漫情节而感动落泪吗？",
+                options: [
+                    { text: "经常这样", score: 3 },
+                    { text: "偶尔会", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你参与过同人创作吗？",
+                options: [
+                    { text: "经常参与", score: 3 },
+                    { text: "偶尔参与", score: 2 },
+                    { text: "只看不创作", score: 1 },
+                    { text: "不关注同人", score: 0 }
+                ]
+            },
+            {
+                text: "你如何看待动漫中的'老婆/老公'文化？",
+                options: [
+                    { text: "完全理解并参与", score: 3 },
+                    { text: "理解但不参与", score: 1 },
+                    { text: "不太理解", score: 0 },
+                    { text: "反对这种文化", score: 0 }
+                ]
+            },
+            {
+                text: "你认为二次元在你生活中的重要性？",
+                options: [
+                    { text: "是生活的重要组成部分", score: 3 },
+                    { text: "是重要的娱乐方式", score: 2 },
+                    { text: "只是偶尔的消遣", score: 1 },
+                    { text: "几乎不重要", score: 0 }
+                ]
+            }
+        ];
+
+        // 心理健康相关问题
+        const mentalHealthQuestions = [
+            {
+                text: "你经常感到孤独吗？",
+                options: [
+                    { text: "经常", score: 3 },
+                    { text: "有时", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你会通过二次元逃避现实问题吗？",
+                options: [
+                    { text: "经常", score: 3 },
+                    { text: "有时", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你觉得自己与现实世界脱节吗？",
+                options: [
+                    { text: "非常脱节", score: 3 },
+                    { text: "有点脱节", score: 2 },
+                    { text: "偶尔感觉", score: 1 },
+                    { text: "完全没有", score: 0 }
+                ]
+            },
+            {
+                text: "你会因为沉迷二次元而忽视现实责任吗？",
+                options: [
+                    { text: "经常", score: 3 },
+                    { text: "有时", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你觉得自己对二次元的投入是否过度？",
+                options: [
+                    { text: "明显过度", score: 3 },
+                    { text: "有点过度", score: 2 },
+                    { text: "刚刚好", score: 1 },
+                    { text: "还不够", score: 0 }
+                ]
+            },
+            {
+                text: "你会因为二次元内容而情绪波动很大吗？",
+                options: [
+                    { text: "经常", score: 3 },
+                    { text: "有时", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你是否觉得二次元比现实更有吸引力？",
+                options: [
+                    { text: "完全同意", score: 3 },
+                    { text: "基本同意", score: 2 },
+                    { text: "有点同意", score: 1 },
+                    { text: "不同意", score: 0 }
+                ]
+            },
+            {
+                text: "你会因为二次元而减少现实社交吗？",
+                options: [
+                    { text: "明显减少", score: 3 },
+                    { text: "有点减少", score: 2 },
+                    { text: "基本没影响", score: 1 },
+                    { text: "反而增加了", score: 0 }
+                ]
+            },
+            {
+                text: "你是否对现实人际关系感到厌倦？",
+                options: [
+                    { text: "非常厌倦", score: 3 },
+                    { text: "有点厌倦", score: 2 },
+                    { text: "偶尔厌倦", score: 1 },
+                    { text: "从不厌倦", score: 0 }
+                ]
+            },
+            {
+                text: "你会用二次元标准来要求现实人际关系吗？",
+                options: [
+                    { text: "经常", score: 3 },
+                    { text: "有时", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你是否觉得二次元角色比真人更懂你？",
+                options: [
+                    { text: "完全同意", score: 3 },
+                    { text: "基本同意", score: 2 },
+                    { text: "有点同意", score: 1 },
+                    { text: "不同意", score: 0 }
+                ]
+            },
+            {
+                text: "你会因为二次元而忽视自己的身体健康吗？",
+                options: [
+                    { text: "经常", score: 3 },
+                    { text: "有时", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你是否对现实生活失去兴趣？",
+                options: [
+                    { text: "完全失去", score: 3 },
+                    { text: "大部分失去", score: 2 },
+                    { text: "有点失去", score: 1 },
+                    { text: "没有失去", score: 0 }
+                ]
+            },
+            {
+                text: "你会因为二次元而产生不切实际的期望吗？",
+                options: [
+                    { text: "经常", score: 3 },
+                    { text: "有时", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你是否觉得离开二次元就无法获得快乐？",
+                options: [
+                    { text: "完全同意", score: 3 },
+                    { text: "基本同意", score: 2 },
+                    { text: "有点同意", score: 1 },
+                    { text: "不同意", score: 0 }
+                ]
+            },
+            {
+                text: "你会因为二次元而忽视个人成长吗？",
+                options: [
+                    { text: "经常", score: 3 },
+                    { text: "有时", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你是否对现实中的自己不满意？",
+                options: [
+                    { text: "非常不满意", score: 3 },
+                    { text: "有点不满意", score: 2 },
+                    { text: "基本满意", score: 1 },
+                    { text: "完全满意", score: 0 }
+                ]
+            },
+            {
+                text: "你会因为二次元而产生负面情绪吗？",
+                options: [
+                    { text: "经常", score: 3 },
+                    { text: "有时", score: 2 },
+                    { text: "很少", score: 1 },
+                    { text: "从不", score: 0 }
+                ]
+            },
+            {
+                text: "你是否觉得二次元影响了你的价值观？",
+                options: [
+                    { text: "严重影响", score: 3 },
+                    { text: "有些影响", score: 2 },
+                    { text: "轻微影响", score: 1 },
+                    { text: "没有影响", score: 0 }
+                ]
+            },
+            {
+                text: "你是否需要帮助来平衡二次元和现实生活？",
+                options: [
+                    { text: "非常需要", score: 3 },
+                    { text: "有点需要", score: 2 },
+                    { text: "不太需要", score: 1 },
+                    { text: "完全不需要", score: 0 }
+                ]
+            }
+        ];
+
+        // 合并所有问题并打乱顺序
+        function shuffleQuestions() {
+            const allQuestions = [
+                ...animeQuestions,
+                ...lifestyleQuestions,
+                ...mentalHealthQuestions
+            ];
+            
+            // Fisher-Yates 洗牌算法
+            for (let i = allQuestions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allQuestions[i], allQuestions[j]] = [allQuestions[j], allQuestions[i]];
+            }
+            
+            return allQuestions;
+        }
+
+        // 初始化变量
+        let currentQuestion = 0;
+        let totalScore = 0;
+        let selectedOption = null;
+        let startTime = null;
+        let questions = shuffleQuestions();
+
+        // DOM元素
+        const questionNumber = document.getElementById('question-number');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress');
+        const progressPercent = document.getElementById('progress-percent');
+        const testContainer = document.getElementById('test-container');
+        const resultContainer = document.getElementById('result-container');
+        const scoreDisplay = document.getElementById('score-display');
+        const concentrationLevel = document.getElementById('concentration-level');
+        const resultDescription = document.getElementById('result-description');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // 显示问题
+        function displayQuestion() {
+            if (currentQuestion === 0) {
+                startTime = new Date();
+            }
+            
+            const question = questions[currentQuestion];
+            questionNumber.textContent = currentQuestion + 1;
+            questionText.textContent = question.text;
+            
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-icon">${getOptionIcon(index)}</div>
+                    <div>${option.text}</div>
+                `;
+                optionElement.dataset.index = index;
+                optionElement.addEventListener('click', selectOption);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            updateProgress();
+            nextBtn.disabled = true;
+            selectedOption = null;
+        }
+
+        // 获取选项图标
+        function getOptionIcon(index) {
+            const icons = ['A', 'B', 'C', 'D'];
+            return icons[index];
+        }
+
+        // 选择选项
+        function selectOption(e) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+            
+            e.target.closest('.option').classList.add('selected');
+            selectedOption = parseInt(e.target.closest('.option').dataset.index);
+            nextBtn.disabled = false;
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressPercent.textContent = `${Math.round(progress)}%`;
+        }
+
+        // 下一题
+        function nextQuestion() {
+            if (selectedOption === null) return;
+            
+            // 记录分数
+            totalScore += questions[currentQuestion].options[selectedOption].score;
+            
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                displayQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // 显示结果
+        function showResult() {
+            // 计算浓度等级
+            const maxScore = questions.length * 3;
+            const percentage = (totalScore / maxScore) * 100;
+            
+            let level, levelClass, description;
+            
+            if (percentage < 30) {
+                level = "轻度二次元";
+                levelClass = "level-low";
+                description = "你是个标准的现充！你对二次元文化有所了解，
